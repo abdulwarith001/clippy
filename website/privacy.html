@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — Clippy</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="" width="28" height="28" class="brand-icon">
+        <span>Clippy</span>
+      </a>
+      <a class="btn-secondary" href="index.html" style="height:34px;font-size:0.84rem;">← Back</a>
+    </div>
+  </header>
+
+  <main class="section container" style="border-top:0;max-width:700px;">
+    <p class="eyebrow">Privacy Policy</p>
+    <h1>Zero cloud. Zero telemetry.</h1>
+    <p class="section-lead" style="margin-bottom:2rem;">Clippy is strictly local open-source software. There is no server, no account, and no analytics.</p>
+
+    <div class="setup-box" style="display:flex;flex-direction:column;gap:1.1rem;font-size:0.94rem;color:var(--muted);">
+      <div>
+        <strong style="color:var(--ink);">Where data lives</strong><br>
+        Clipboard text, links, and images are stored only inside <code>Application Support/Clippy/</code> on your own Mac and iPhone. Device keys live in the Apple Keychain.
+      </div>
+      <div>
+        <strong style="color:var(--ink);">How sync works</strong><br>
+        Mac and iPhone talk directly over your Wi-Fi (or your own Tailscale network) using TLS 1.2 <code>ECDHE-PSK</code> (<code>ChaCha20-Poly1305</code>) and HMAC-SHA256 challenge-response authentication.
+      </div>
+      <div>
+        <strong style="color:var(--ink);">Sensitive copies &amp; retention</strong><br>
+        macOS skips copies marked <code>org.nspasteboard.ConcealedType</code> by password managers plus any apps in your Excluded Apps list. Unpinned items expire automatically after 7 days, and image files are deleted from disk.
+      </div>
+      <div>
+        <strong style="color:var(--ink);">This website</strong><br>
+        The interactive demo runs entirely in memory inside your browser. No clipboard content is sent anywhere.
+      </div>
+    </div>
+  </main>
+</body>
+</html>

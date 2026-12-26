@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clippy — Every copy, kept.</title>
+  <meta name="description" content="Strictly local, pure-Swift clipboard history manager for macOS and iPhone. Text, links, and images with 7-day retention, QR TLS sync, zero cloud, and zero dependencies.">
+  <meta property="og:title" content="Clippy — Every copy, kept.">
+  <meta property="og:description" content="Pure-Swift, zero-cloud clipboard history synced between your Mac and iPhone over TLS 1.2 ECDHE-PSK.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icon-square.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Clippy home">
+        <img src="assets/icon.png" alt="" width="28" height="28" class="brand-icon">
+        <span>Clippy</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#demo">Demo</a>
+        <a href="#capture">Capture</a>
+        <a href="#retention">7-Day Rule</a>
+        <a href="#security">Security</a>
+        <a href="#setup">Setup</a>
+        <a class="nav-gh" href="https://github.com/abdulwarith001/clippy" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">
+          <svg class="i-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="i-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Editorial Hero + Live Interactive Playground -->
+    <section id="top" class="hero">
+      <div class="container hero-copy">
+        <div class="hero-badge">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span>macOS 14+ · iOS 17+ · MIT · Zero Cloud</span>
+        </div>
+        <h1>Every copy, kept.</h1>
+        <p class="hero-sub">
+          Stop losing snippets, links, and screenshots the moment you copy something new.
+          Clippy keeps a searchable, encrypted <strong>7-day history</strong> strictly on your Mac and iPhone — no accounts, no cloud, no subscriptions.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" id="copy-agent-btn" data-copy="Clone https://github.com/abdulwarith001/clippy and read AGENTS.md, ARCHITECTURE.md, and SETUP.md. Then walk me through signing, building, installing ClippyMac and ClippyiOS with my Apple ID, pairing via QR code, and setting up the 2-step Back Tap Shortcut on my iPhone.">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+            <span>Copy agent prompt</span>
+          </button>
+          <a class="btn-secondary" href="https://github.com/abdulwarith001/clippy" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <!-- Live Interactive Dual-Device Sandbox -->
+      <div id="demo" class="container demo-wrap" aria-label="Interactive Clippy demonstration">
+        <div class="playground">
+          <!-- Left: Mac Source Desk -->
+          <div class="desk-panel">
+            <div class="desk-head">
+              <div class="desk-head-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 20h20"/></svg>
+                <span>Your Mac</span>
+              </div>
+              <span class="mono-tag">Click any slip to copy</span>
+            </div>
+
+            <div class="source-list">
+              <button type="button" class="source-slip" data-demo-copy="text" data-content="ssh deploy@100.64.0.14 'systemctl restart api'">
+                <span class="slip-meta"><span class="slip-pill">TEXT</span><span>Terminal</span></span>
+                <span class="slip-body mono">ssh deploy@100.64.0.14 'systemctl restart api'</span>
+                <span class="slip-action">Copy →</span>
+              </button>
+
+              <button type="button" class="source-slip" data-demo-copy="url" data-content="https://developer.apple.com/documentation/appintents">
+                <span class="slip-meta"><span class="slip-pill">LINK</span><span>Safari</span></span>
+                <span class="slip-body">developer.apple.com/documentation/appintents</span>
+                <span class="slip-action">Copy →</span>
+              </button>
+
+              <button type="button" class="source-slip" data-demo-copy="image" data-label="Image" data-size="741 KB">
+                <span class="slip-meta"><span class="slip-pill">IMAGE</span><span>Screenshot</span></span>
+                <span class="slip-img-row">
+                  <span class="fake-photo" aria-hidden="true"></span>
+                  <span class="slip-body">Workspace screenshot · 741 KB</span>
+                </span>
+                <span class="slip-action">Copy →</span>
+              </button>
+            </div>
+
+            <form class="custom-copy" id="custom-copy-form">
+              <label for="custom-copy-input" class="sr-only">Try copying your own text</label>
+              <input id="custom-copy-input" type="text" placeholder="Type anything and hit Copy…" maxlength="180" autocomplete="off">
+              <button type="submit">Copy</button>
+            </form>
+          </div>
+
+          <!-- Center: Encrypted Sync Wire -->
+          <div class="sync-wire" aria-hidden="true">
+            <div class="wire-line">
+              <span class="wire-pulse" id="wire-pulse"></span>
+            </div>
+            <div class="wire-badge" id="wire-badge">
+              <span class="dot-live"></span>
+              <span class="mono">TLS ECDHE-PSK</span>
+            </div>
+          </div>
+
+          <!-- Right: Faithful Clippy iPhone UI -->
+          <div class="phone-frame" aria-label="Interactive Clippy iPhone preview">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="ios-header" id="ios-header-normal">
+                <div class="ios-title">
+                  <span>Clippy</span>
+                  <span class="dot-live" title="Synced with MacBook Pro"></span>
+                </div>
+                <div class="ios-header-actions">
+                  <div class="ios-dropdown-wrap">
+                    <button type="button" class="ios-pill" id="ios-filter-btn" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="ios-filter-label">All</span>
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+                    </button>
+                    <div class="ios-menu" id="ios-filter-menu" role="listbox" hidden>
+                      <button type="button" data-filter="all" class="is-active">All</button>
+                      <button type="button" data-filter="text">Text</button>
+                      <button type="button" data-filter="url">Links</button>
+                      <button type="button" data-filter="image">Images</button>
+                    </div>
+                  </div>
+                  <button type="button" class="ios-icon-btn" id="ios-layout-btn" title="Toggle Compact / Cards" aria-label="Toggle Compact or Cards view">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2.5" width="12" height="4.5" rx="1"/><rect x="2" y="9" width="12" height="4.5" rx="1"/></svg>
+                  </button>
+                  <button type="button" class="ios-icon-btn" id="ios-select-btn" title="Select multiple to delete" aria-label="Select multiple clips">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><path d="m5.5 8 1.8 1.8 3.2-3.4"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ios-header ios-header-select" id="ios-header-select" hidden>
+                <button type="button" class="ios-text-btn" id="ios-cancel-select">Cancel</button>
+                <span class="ios-select-count" id="ios-select-count">Select Clips</span>
+                <button type="button" class="ios-text-btn" id="ios-select-all">Select All</button>
+              </div>
+
+              <div class="ios-list" id="ios-list"></div>
+
+              <div class="ios-toast" id="ios-toast" hidden>✓ Copied</div>
+
+              <div class="ios-dock" id="ios-dock-search">
+                <div class="ios-search">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+                  <input type="text" id="ios-search-input" placeholder="Search clips…" autocomplete="off">
+                </div>
+                <button type="button" class="ios-paste-btn" id="ios-paste-btn" title="Save from clipboard" aria-label="Save from clipboard">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="8" height="10.5" rx="1.5"/><path d="M6 3.5V2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5v1"/></svg>
+                </button>
+              </div>
+
+              <div class="ios-dock" id="ios-dock-delete" hidden>
+                <button type="button" class="ios-delete-pill" id="ios-delete-btn" disabled>Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-caption">Interactive browser preview — click any clip on the left to watch it land, then search, filter, pin, toggle Compact/Cards, or multi-select delete. Nothing leaves your browser.</p>
+      </div>
+    </section>
+
+    <!-- 2. How Capture Works -->
+    <section id="capture" class="section container">
+      <div class="section-head">
+        <p class="eyebrow">How Capture Works</p>
+        <h2>Honest about every platform.</h2>
+        <p class="section-lead">Apple blocks every iOS app from silently reading the clipboard in the background. Clippy handles all three real-world situations cleanly.</p>
+      </div>
+
+      <div class="capture-grid">
+        <article class="cap-card">
+          <div class="cap-num">01 · MAC</div>
+          <h3>100% Automatic</h3>
+          <p>Watches <code>NSPasteboard</code> quietly in the background every 0.4s. Every text snippet, link, and screenshot is saved before you think about it.</p>
+          <span class="cap-badge is-auto">Zero taps</span>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-num">02 · IPHONE NEAR MAC</div>
+          <h3>Universal Clipboard</h3>
+          <p>When your Mac is awake nearby, Apple hands your latest iPhone copy straight to macOS. <code>ClippyMac</code> catches it and syncs it right back to your history.</p>
+          <span class="cap-badge is-auto">Zero taps</span>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-num">03 · IPHONE AWAY</div>
+          <h3>Silent Back Tap</h3>
+          <p>Double-tap the back of your phone (or tap Control Center). A 2-step Shortcut passes <code>Get Clipboard</code> into Clippy silently offline — no app switch.</p>
+          <span class="cap-badge">1 gesture · offline</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Interactive 7-Day Retention Explainer -->
+    <section id="retention" class="section container">
+      <div class="retention-card">
+        <div class="retention-copy">
+          <p class="eyebrow">7-Day Memory</p>
+          <h2>Keeps what you need.<br>Forgets the noise.</h2>
+          <p class="section-lead">
+            Unpinned clips automatically expire after 7 days — removing image blobs from disk and syncing tombstones so deleted items never come back.
+            <strong>Pin</strong> anything worth keeping past a week.
+          </p>
+
+          <div class="scrubber-wrap">
+            <div class="scrubber-labels">
+              <span id="scrub-day-label">Day 0 (Now)</span>
+              <span class="mono">7-day auto-prune</span>
+            </div>
+            <input type="range" id="day-scrubber" min="0" max="8" value="0" step="1" aria-label="Simulate days passed">
+            <div class="scrubber-ticks">
+              <span>Now</span>
+              <span>Day 3</span>
+              <span>Day 6</span>
+              <span>Day 8</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="retention-slips" id="retention-slips">
+          <div class="r-slip" data-age="0" data-pinned="true">
+            <span class="r-pin-btn" title="Pinned">PINNED</span>
+            <p>Tailscale Mac address: <code>100.64.0.14:5920</code></p>
+            <span class="r-status">Stays until unpinned</span>
+          </div>
+          <div class="r-slip" data-age="1" data-pinned="false">
+            <span class="r-age">Copied 6d ago</span>
+            <p>Standup link · meet.example.com/team</p>
+            <span class="r-status">Expires after 7d</span>
+          </div>
+          <div class="r-slip" data-age="4" data-pinned="false">
+            <span class="r-age">Copied 3d ago</span>
+            <p>Screenshot · invoice-draft.png (812 KB)</p>
+            <span class="r-status">Expires after 7d</span>
+          </div>
+          <div class="r-slip" data-age="7" data-pinned="false">
+            <span class="r-age">Copied today</span>
+            <p>API error trace from terminal</p>
+            <span class="r-status">Expires after 7d</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Security & Architecture -->
+    <section id="security" class="section container">
+      <div class="section-head">
+        <p class="eyebrow">Security &amp; Stack</p>
+        <h2>Private by architecture, not promises.</h2>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="mono spec-k">PAIRING</span>
+          <h3>One-time 256-bit QR token</h3>
+          <p>No typed 6-digit PINs vulnerable to offline brute-force. Scan once from <code>ClippyMac</code>; the token rotates after 5 minutes or immediately on pair.</p>
+        </div>
+        <div class="spec-item">
+          <span class="mono spec-k">TRANSPORT</span>
+          <h3>TLS 1.2 ECDHE-PSK + HMAC</h3>
+          <p>Encrypted with <code>ChaCha20-Poly1305</code> and Perfect Forward Secrecy. Every session binds app-layer auth to its exact device key via HMAC-SHA256.</p>
+        </div>
+        <div class="spec-item">
+          <span class="mono spec-k">COST &amp; SYNC</span>
+          <h3>Zero cloud. Free Apple ID.</h3>
+          <p>No $99/yr CloudKit required. Syncs directly over local Wi-Fi (<code>_clippy._tcp.</code>) and works away from home over private Tailscale.</p>
+        </div>
+        <div class="spec-item">
+          <span class="mono spec-k">PRIVACY</span>
+          <h3>Sensitive copies skipped</h3>
+          <p>Ignores password-manager items flagged <code>ConcealedType</code>, supports excluded app bundle IDs on Mac, and locks behind Face ID on iPhone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Setup & Honest Limits -->
+    <section id="setup" class="section container">
+      <div class="section-head">
+        <p class="eyebrow">Install</p>
+        <h2>Open in Xcode, sign with your Apple ID, scan once.</h2>
+      </div>
+
+      <div class="setup-box">
+        <div class="setup-tabs" role="tablist" aria-label="Setup guides">
+          <button type="button" role="tab" aria-selected="true" data-tab="install">Mac + iPhone</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="backtap">2-Step Back Tap</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="tailscale">Tailscale Away</button>
+        </div>
+
+        <div class="setup-panel" data-panel="install">
+          <div class="cmd-block">
+            <code id="cmd-clone">git clone https://github.com/abdulwarith001/clippy && open clippy/Clippy.xcodeproj</code>
+            <button type="button" class="mini-copy" data-copy="git clone https://github.com/abdulwarith001/clippy && open clippy/Clippy.xcodeproj">Copy</button>
+          </div>
+          <ol class="setup-steps">
+            <li>Select your Apple ID (free Personal Team works) under <strong>Signing &amp; Capabilities</strong> for both <code>ClippyMac</code> and <code>ClippyiOS</code>.</li>
+            <li>Run <code>ClippyMac</code>, click the paperclip icon in the menu bar, and open the <strong>QR</strong> view.</li>
+            <li>Run <code>ClippyiOS</code> on your iPhone and scan the QR code once. Done.</li>
+          </ol>
+        </div>
+
+        <div class="setup-panel" data-panel="backtap" hidden>
+          <ol class="setup-steps">
+            <li>Open the <strong>Shortcuts</strong> app on your iPhone and tap <strong>+</strong>.</li>
+            <li>Add Action 1: <strong>Get Clipboard</strong>.</li>
+            <li>Add Action 2: <strong>Save Clipboard to Clippy</strong> — set <code>Text</code> (or <code>Image</code>) to <code>Clipboard</code>.</li>
+            <li>Bind that Shortcut in <em>Settings → Accessibility → Touch → Back Tap</em> (or Control Center / Action Button).</li>
+          </ol>
+        </div>
+
+        <div class="setup-panel" data-panel="tailscale" hidden>
+          <ol class="setup-steps">
+            <li>Install <strong>Tailscale</strong> on both your Mac and iPhone using the same account.</li>
+            <li>Open <strong>QR / Pair iPhone</strong> inside <code>ClippyMac</code> — your <code>100.x.y.z</code> address appears automatically.</li>
+            <li>Use <strong>Copy Link</strong> on Mac → paste on iPhone (or keep both LAN and Tailscale IPs saved in <code>ClippyiOS</code> Settings).</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="faq">
+        <h3>Honest limits</h3>
+        <details>
+          <summary>Why isn't Clippy on the App Store?</summary>
+          <p>Installing via Xcode with a free Apple ID costs $0 and keeps the entire project MIT open source with no developer-account fee. Free-tier iOS installs simply re-sign every 7 days.</p>
+        </details>
+        <details>
+          <summary>Does it work with Windows or Linux?</summary>
+          <p>Not yet — v1 targets Mac + iPhone because those are the devices it's tested on daily. The wire protocol is OS-agnostic TLS 1.2 + JSON/binary framing, so community hosts are completely doable.</p>
+        </details>
+        <details>
+          <summary>Why can't iPhone auto-save every copy when my Mac is off?</summary>
+          <p>Apple strictly blocks background iOS apps from reading the system clipboard. Even paid App Store clipboard managers cannot bypass this. Using Apple's <code>Get Clipboard</code> action in a 2-step Back Tap Shortcut is the cleanest silent path iOS permits.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon.png" alt="" width="22" height="22">
+        <span>Clippy</span>
+        <span class="footer-sep">·</span>
+        <span>MIT Open Source</span>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/abdulwarith001/clippy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-note">Built &amp; tuned using MacPeek from across the room.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=1" defer></script>
+</body>
+</html>
