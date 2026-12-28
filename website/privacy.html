@@ -3,44 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
   <title>Privacy — Clippy</title>
+  <meta name="description" content="Clippy is strictly local open-source software with zero cloud servers, zero accounts, and zero telemetry.">
+  <meta name="theme-color" content="#f2f2f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/icon.png" alt="" width="28" height="28" class="brand-icon">
+  <div class="page-shell">
+    <header class="top-bar">
+      <a class="brand" href="index.html" aria-label="Clippy home">
+        <img src="assets/icon.png" alt="" width="26" height="26" class="brand-icon">
         <span>Clippy</span>
       </a>
-      <a class="btn-secondary" href="index.html" style="height:34px;font-size:0.84rem;">← Back</a>
-    </div>
-  </header>
+      <a class="btn-quiet" href="index.html"><span aria-hidden="true">←</span> Back</a>
+    </header>
 
-  <main class="section container" style="border-top:0;max-width:700px;">
-    <p class="eyebrow">Privacy Policy</p>
-    <h1>Zero cloud. Zero telemetry.</h1>
-    <p class="section-lead" style="margin-bottom:2rem;">Clippy is strictly local open-source software. There is no server, no account, and no analytics.</p>
+    <main class="site-section privacy-main">
+      <div class="container privacy-container">
+        <div class="section-head">
+          <p class="section-eyebrow mono">PRIVACY POLICY</p>
+          <h1>Zero cloud. Zero telemetry.</h1>
+          <p class="section-lead">
+            Clippy is strictly local open-source software. There is no server, no account, and no analytics.
+          </p>
+        </div>
 
-    <div class="setup-box" style="display:flex;flex-direction:column;gap:1.1rem;font-size:0.94rem;color:var(--muted);">
-      <div>
-        <strong style="color:var(--ink);">Where data lives</strong><br>
-        Clipboard text, links, and images are stored only inside <code>Application Support/Clippy/</code> on your own Mac and iPhone. Device keys live in the Apple Keychain.
+        <div class="panel-inner privacy-stack">
+          <div class="privacy-item">
+            <h2>Where data lives</h2>
+            <p>
+              Clipboard text, links, and images are stored only inside <code>Application Support/Clippy/</code> on your own Mac and iPhone. Device pairing keys live in the Apple Keychain.
+            </p>
+          </div>
+          <div class="privacy-item">
+            <h2>How sync works</h2>
+            <p>
+              Mac and iPhone communicate directly over your local Wi-Fi (or your own Tailscale tailnet) using TLS 1.2 <code>ECDHE-PSK</code> (<code>ChaCha20-Poly1305</code>) and HMAC-SHA256 challenge-response authentication.
+            </p>
+          </div>
+          <div class="privacy-item">
+            <h2>Sensitive copies &amp; retention</h2>
+            <p>
+              macOS skips copies marked <code>org.nspasteboard.ConcealedType</code> by password managers plus any apps in your Excluded Apps list. Unpinned items expire automatically after 7 days, and image files are deleted from disk.
+            </p>
+          </div>
+          <div class="privacy-item">
+            <h2>This website</h2>
+            <p>
+              The animated preview runs entirely in your browser with static example text. Theme preference is saved only in your browser's <code>localStorage</code>, and no data is sent to any server.
+            </p>
+          </div>
+        </div>
       </div>
-      <div>
-        <strong style="color:var(--ink);">How sync works</strong><br>
-        Mac and iPhone talk directly over your Wi-Fi (or your own Tailscale network) using TLS 1.2 <code>ECDHE-PSK</code> (<code>ChaCha20-Poly1305</code>) and HMAC-SHA256 challenge-response authentication.
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <div class="footer-brand">
+          <img src="assets/icon.png" alt="" width="20" height="20" class="brand-icon">
+          <span>Clippy — strictly local, zero dependencies.</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="https://github.com/abdulwarith001/clippy" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/abdulwarith001/clippy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>
+        </div>
       </div>
-      <div>
-        <strong style="color:var(--ink);">Sensitive copies &amp; retention</strong><br>
-        macOS skips copies marked <code>org.nspasteboard.ConcealedType</code> by password managers plus any apps in your Excluded Apps list. Unpinned items expire automatically after 7 days, and image files are deleted from disk.
-      </div>
-      <div>
-        <strong style="color:var(--ink);">This website</strong><br>
-        The interactive demo runs entirely in memory inside your browser. No clipboard content is sent anywhere.
-      </div>
-    </div>
-  </main>
+    </footer>
+  </div>
 </body>
 </html>
