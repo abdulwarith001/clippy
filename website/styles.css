@@ -1291,7 +1291,7 @@ html {
   z-index: 30;
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: 12px;
   background: rgba(0, 0, 0, 0.28);
   opacity: 0;
   pointer-events: none;
@@ -1303,7 +1303,8 @@ html {
 }
 
 .ios-alert {
-  width: 222px;
+  width: 100%;
+  max-width: 216px;
   border-radius: 16px;
   background: light-dark(rgba(248, 248, 250, 0.94), rgba(38, 38, 42, 0.94));
   backdrop-filter: blur(22px);
@@ -2115,8 +2116,83 @@ html {
     order: -1;
   }
   .iphone {
-    height: min(490px, calc(100svh - 230px));
+    height: min(460px, calc(100svh - 245px));
     max-width: 82vw;
+  }
+  .status-bar {
+    height: 40px;
+    padding: 0 13px;
+    font-size: 10.5px;
+  }
+  .status-icons {
+    gap: 3px;
+    transform: scale(0.88);
+    transform-origin: right center;
+  }
+  .dynamic-island {
+    width: 68px;
+    height: 22px;
+    top: 9px;
+  }
+  .island-sensor {
+    left: 11px;
+    width: 14px;
+    height: 6px;
+  }
+  .island-cam {
+    right: 8px;
+    width: 9px;
+    height: 9px;
+  }
+  .dynamic-island.is-toasting {
+    width: 132px;
+    height: 26px;
+  }
+  .island-toast {
+    font-size: 9.5px;
+    gap: 4px;
+  }
+  .ios-app {
+    padding: 44px 13px 26px;
+  }
+  .app-messages {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .ios-alert {
+    max-width: 190px;
+    border-radius: 14px;
+  }
+  .ios-alert-title {
+    padding: 12px 10px 3px;
+    font-size: 12.5px;
+  }
+  .ios-alert-msg {
+    padding: 0 10px 11px;
+    font-size: 10.5px;
+  }
+  .ios-alert-btn {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  .hand-svg {
+    transform: scale(0.76);
+  }
+  .hand-actor.is-pressing .hand-svg {
+    transform: scale(0.7) rotate(-3deg);
+  }
+  .clippy-title {
+    font-size: 19px;
+  }
+  .clippy-filter {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  .clippy-row-text {
+    font-size: 11.5px;
+  }
+  .clippy-url {
+    font-size: 10.2px;
   }
   .story-col {
     align-items: center;
