@@ -652,7 +652,7 @@ html {
   z-index: 5;
   display: flex;
   flex-direction: column;
-  padding: 64px 18px 22px;
+  padding: 60px 14px 20px;
   color: #ffffff;
   overflow: hidden;
 }
@@ -669,9 +669,9 @@ html {
 
 .home-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px 10px;
-  padding-top: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 8px;
+  padding-top: 8px;
 }
 
 .home-app {
@@ -679,7 +679,8 @@ html {
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  font-size: 10px;
+  min-width: 0;
+  font-size: 9.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
@@ -697,9 +698,11 @@ html {
 }
 
 .app-tile {
-  width: 52px;
-  height: 52px;
-  border-radius: 13px;
+  width: 100%;
+  max-width: 50px;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 23%;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -754,15 +757,15 @@ html {
 }
 .petal {
   position: absolute;
-  width: 15px;
-  height: 22px;
+  width: 28%;
+  height: 42%;
   border-radius: 999px;
-  opacity: 0.8;
+  opacity: 0.82;
 }
-.petal.p1 { background: #f59e0b; top: 7px; left: 18px; }
-.petal.p2 { background: #3b82f6; bottom: 7px; left: 18px; }
-.petal.p3 { background: #10b981; top: 15px; left: 9px; transform: rotate(90deg); }
-.petal.p4 { background: #ec4899; top: 15px; right: 9px; transform: rotate(90deg); }
+.petal.p1 { background: #f59e0b; top: 13%; left: 36%; }
+.petal.p2 { background: #3b82f6; bottom: 13%; left: 36%; }
+.petal.p3 { background: #10b981; top: 29%; left: 18%; transform: rotate(90deg); }
+.petal.p4 { background: #ec4899; top: 29%; right: 18%; transform: rotate(90deg); }
 
 .tile-mail {
   background: linear-gradient(180deg, #3b82f6, #1d4ed8);
@@ -801,9 +804,10 @@ html {
 
 .home-dock {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
-  padding: 10px 8px;
+  gap: 8px;
+  padding: 10px 11px;
   border-radius: 26px;
   background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(20px);
@@ -812,12 +816,15 @@ html {
 }
 
 .dock-tile {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 22%;
+  max-width: 44px;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 24%;
   display: grid;
   place-items: center;
   overflow: hidden;
+  flex-shrink: 0;
 }
 .tile-phone, .tile-messages-dock {
   background: linear-gradient(180deg, #4ade80, #16a34a);
