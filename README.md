@@ -7,7 +7,8 @@
 <p align="center">
   <strong>Every copy, kept.</strong><br/>
   A strictly local, pure-Swift clipboard history manager for macOS and iPhone.<br/>
-  Zero cloud. Zero subscriptions. Zero third-party dependencies.
+  Zero cloud. Zero subscriptions. Zero third-party dependencies.<br/>
+  <a href="https://clippy.enigmare.xyz/">clippy.enigmare.xyz</a>
 </p>
 
 ---
